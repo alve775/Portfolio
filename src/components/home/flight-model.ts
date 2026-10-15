@@ -1,16 +1,8 @@
 export type FlightStationId =
-  | 'identity'
-  | 'projects'
-  | 'ai'
-  | 'research'
-  | 'contact';
+  'identity' | 'projects' | 'ai' | 'research' | 'contact';
 
 export type FlightVisual =
-  | 'origin'
-  | 'projects'
-  | 'ai'
-  | 'research'
-  | 'contact';
+  'origin' | 'projects' | 'ai' | 'research' | 'contact';
 
 export type FlightPoint = Readonly<{
   x: number;
@@ -171,6 +163,27 @@ export function getStationScrollTop({
   return sectionTop + usableRange * stationProgress;
 }
 
+export function getStationTabIndex(
+  key: string,
+  index: number,
+  stationCount: number,
+): number | null {
+  if (stationCount < 1) return null;
+
+  switch (key) {
+    case 'ArrowRight':
+      return (index + 1) % stationCount;
+    case 'ArrowLeft':
+      return (index - 1 + stationCount) % stationCount;
+    case 'Home':
+      return 0;
+    case 'End':
+      return stationCount - 1;
+    default:
+      return null;
+  }
+}
+
 function interpolate(start: number, end: number, progress: number): number {
   return start + (end - start) * progress;
 }
@@ -180,8 +193,14 @@ export function sampleFlightPath(
   lateralScale = 1,
 ): FlightFrame {
   const lastStationIndex = FLIGHT_GEOMETRY.length - 1;
-  const clampedProgress = Math.min(Math.max(stationProgress, 0), lastStationIndex);
-  const segmentIndex = Math.min(Math.floor(clampedProgress), lastStationIndex - 1);
+  const clampedProgress = Math.min(
+    Math.max(stationProgress, 0),
+    lastStationIndex,
+  );
+  const segmentIndex = Math.min(
+    Math.floor(clampedProgress),
+    lastStationIndex - 1,
+  );
   const rawLocalProgress = clampedProgress - segmentIndex;
   const localProgress = easeInOutCubic(rawLocalProgress);
   const start = FLIGHT_GEOMETRY[segmentIndex].camera;

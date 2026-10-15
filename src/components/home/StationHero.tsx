@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import Link from 'next/link';
 
 import {
   getScrollProgress,
   getStationScrollTop,
+  getStationTabIndex,
 } from '@/components/home/flight-model';
 import { homeCopy } from '@/lib/site';
 
@@ -35,6 +36,7 @@ export type ConstellationNode = {
 };
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const MOBILE_QUERY = '(max-width: 719px)';
 /** Below this the scaled text would be too small to read, so the hero unpins. */
 const MIN_SCALE = 0.5;
 /** Breathing room kept above and below the scaled stage, in pixels. */
@@ -51,10 +53,9 @@ const CHAIN = [
  * scroll position chooses the station, so the first scrolls move through the
  * five stations before the page continues to the selected work.
  *
- * When the stage is taller than the window it is scaled down to fit, so the
- * scroll behaviour works on laptop and phone windows alike. Only without
- * JavaScript, or on a window too small to read at half size, is the hero an
- * ordinary section whose station buttons switch the panel in place.
+ * Below 720px the hero is an ordinary section with tabs. Wider windows pin
+ * the stage and scale it to fit; windows too short to read at half size use
+ * the ordinary section too. Without JavaScript every station stays visible.
  */
 export function StationHero({
   stations,
@@ -71,6 +72,7 @@ export function StationHero({
   const gradientId = useId().replace(/:/g, '');
   const [active, setActive] = useState(0);
   const [scrollDriven, setScrollDriven] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   // Fit the pinned stage to the window, and keep the header height available to CSS.
@@ -80,6 +82,7 @@ export function StationHero({
     if (!section || !content) return;
 
     const motionQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+    const mobileQuery = window.matchMedia(MOBILE_QUERY);
     const header = document.querySelector<HTMLElement>('.site-header');
 
     const update = () => {
@@ -87,6 +90,14 @@ export function StationHero({
         header?.getBoundingClientRect().height ?? 0,
       );
       section.style.setProperty('--hero-header-height', `${headerHeight}px`);
+      setReducedMotion(motionQuery.matches);
+      setIsMobile(mobileQuery.matches);
+      if (mobileQuery.matches) {
+        section.style.removeProperty('--hero-scale');
+        section.style.removeProperty('--hero-free-space');
+        setScrollDriven(false);
+        return;
+      }
       // offsetHeight ignores the transform, so this is always the natural height.
       const available = window.innerHeight - headerHeight - STAGE_MARGIN;
       const scale = Math.min(1, available / content.offsetHeight);
@@ -96,7 +107,6 @@ export function StationHero({
         window.innerHeight - headerHeight - content.offsetHeight * scale,
       );
       section.style.setProperty('--hero-free-space', `${freeSpace}px`);
-      setReducedMotion(motionQuery.matches);
       setScrollDriven(scale >= MIN_SCALE);
     };
 
@@ -105,11 +115,13 @@ export function StationHero({
     resizeObserver.observe(content);
     if (header) resizeObserver.observe(header);
     motionQuery.addEventListener('change', update);
+    mobileQuery.addEventListener('change', update);
     window.addEventListener('resize', update, { passive: true });
 
     return () => {
       resizeObserver.disconnect();
       motionQuery.removeEventListener('change', update);
+      mobileQuery.removeEventListener('change', update);
       window.removeEventListener('resize', update);
     };
   }, []);
@@ -193,6 +205,20 @@ export function StationHero({
     });
   };
 
+  const onStationKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    if (!isMobile) return;
+    const nextIndex = getStationTabIndex(event.key, index, stations.length);
+    if (nextIndex === null) return;
+    event.preventDefault();
+    setActive(nextIndex);
+    const button = stationsRef.current?.children[nextIndex] as
+      HTMLButtonElement | undefined;
+    button?.focus({ preventScroll: true });
+  };
+
   const lit = (node: ConstellationNode) => node.stations.includes(active);
   const edges = nodes.map((node) => ({ a: CORE, b: node, on: lit(node) }));
   for (const [fromId, toId] of CHAIN) {
@@ -208,6 +234,9 @@ export function StationHero({
       className="station-hero"
       data-station-hero
       data-scroll-driven={scrollDriven ? 'true' : 'false'}
+      data-stations-mode={
+        isMobile ? 'tabs' : scrollDriven ? 'scroll' : 'buttons'
+      }
       aria-label={homeCopy.constellation}
     >
       <div className="hero-stage">
@@ -226,19 +255,29 @@ export function StationHero({
             <div
               ref={stationsRef}
               className="hero-stations"
-              role="group"
+              role={isMobile ? 'tablist' : 'group'}
+              aria-orientation={isMobile ? 'horizontal' : undefined}
               aria-label={homeCopy.constellation}
             >
               {stations.map((station, index) => (
                 <button
                   key={station.id}
+                  id={`station-tab-${station.id}`}
                   type="button"
-                  aria-label={station.label}
-                  aria-current={active === index ? 'true' : undefined}
+                  role={isMobile ? 'tab' : undefined}
+                  tabIndex={isMobile ? (active === index ? 0 : -1) : undefined}
+                  aria-label={`${counter(index + 1)} ${station.label}`}
+                  aria-selected={isMobile ? active === index : undefined}
+                  aria-current={
+                    !isMobile && active === index ? 'true' : undefined
+                  }
                   aria-controls={`station-${station.id}`}
                   onClick={() => goTo(index)}
+                  onKeyDown={(event) => onStationKeyDown(event, index)}
                 >
-                  <span className="station-name">{station.label}</span>
+                  <span className="station-name">
+                    {counter(index + 1)} {station.label}
+                  </span>
                   {active === index ? (
                     <span aria-hidden="true" className="station-progress" />
                   ) : null}
@@ -248,7 +287,7 @@ export function StationHero({
 
             <div
               className="hero-panels"
-              aria-live={scrollDriven ? undefined : 'polite'}
+              aria-live={scrollDriven || isMobile ? undefined : 'polite'}
             >
               {stations.map((station, index) => {
                 const isActive = index === active;
@@ -258,6 +297,12 @@ export function StationHero({
                     key={isActive ? `${station.id}-active` : station.id}
                     id={`station-${station.id}`}
                     className="hero-panel"
+                    role={isMobile ? 'tabpanel' : undefined}
+                    aria-labelledby={
+                      isMobile ? `station-tab-${station.id}` : undefined
+                    }
+                    aria-hidden={isMobile ? !isActive : undefined}
+                    tabIndex={isMobile && isActive ? 0 : undefined}
                     data-active={isActive ? 'true' : 'false'}
                   >
                     {index === 0 ? (
@@ -413,10 +458,13 @@ export function StationHero({
                   style={
                     scrollDriven
                       ? undefined
-                      : { transform: `scaleX(${(active + 1) / stations.length})` }
+                      : {
+                          transform: `scaleX(${(active + 1) / stations.length})`,
+                        }
                   }
                 />
               </span>
+              <span className="hero-hint">{homeCopy.choose}</span>
             </div>
           </div>
         </div>

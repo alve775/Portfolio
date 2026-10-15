@@ -8,6 +8,7 @@ import {
   easeInOutCubic,
   getScrollProgress,
   getStationScrollTop,
+  getStationTabIndex,
   sampleFlightPath,
 } from '../../src/components/home/flight-model.ts';
 
@@ -46,6 +47,19 @@ test('maps station buttons to real document positions', () => {
   assert.equal(getStationScrollTop({ ...input, stationIndex: 0 }), 400);
   assert.equal(getStationScrollTop({ ...input, stationIndex: 2 }), 2400);
   assert.equal(getStationScrollTop({ ...input, stationIndex: 4 }), 4400);
+});
+
+test('mobile tab keys wrap, reach the endpoints and leave page-scrolling keys alone', () => {
+  assert.equal(getStationTabIndex('ArrowRight', 4, 5), 0);
+  assert.equal(getStationTabIndex('ArrowLeft', 0, 5), 4);
+  assert.equal(getStationTabIndex('ArrowRight', 1, 3), 2);
+  assert.equal(getStationTabIndex('Home', 3, 5), 0);
+  assert.equal(getStationTabIndex('End', 1, 3), 2);
+  for (const key of ['ArrowUp', 'ArrowDown', 'PageDown', 'Tab', 'Enter']) {
+    assert.equal(getStationTabIndex(key, 2, 5), null);
+  }
+  assert.equal(getStationTabIndex('ArrowRight', 0, 1), 0);
+  assert.equal(getStationTabIndex('ArrowLeft', 0, 0), null);
 });
 
 test('clamps inputs before applying cubic easing', () => {

@@ -99,7 +99,8 @@ body:has(.station-hero:not([data-in-view='false']))
   letter-spacing: 0.1em;
   cursor: pointer;
 }
-.hero-stations button[aria-current] {
+.hero-stations button[aria-current],
+.hero-stations button[aria-selected='true'] {
   border-color: var(--accent);
   background: var(--color-accent-soft);
   color: var(--text);
@@ -184,6 +185,7 @@ body:has(.station-hero:not([data-in-view='false']))
 .hero-controls {
   grid-column: -2/-1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 14px;
@@ -193,10 +195,13 @@ body:has(.station-hero:not([data-in-view='false']))
   white-space: nowrap;
 }
 .counter-line {
-  width: min(240px, 60vw);
+  width: 120px;
   height: 2px;
   background: var(--border);
   overflow: hidden;
+}
+.hero-hint {
+  white-space: nowrap;
 }
 .counter-line i {
   display: block;
@@ -274,6 +279,14 @@ body:has(.station-hero:not([data-in-view='false']))
 }
 .station-hero[data-scroll-driven='true'] {
   height: 220svh;
+  /* Reclaim the empty area below the fitted stage before Selected projects. */
+  margin-bottom: calc(
+    -1 *
+      (
+        var(--hero-free-space, 0px) / 2 +
+          min(24px, var(--hero-free-space, 0px) / 2)
+      )
+  );
 }
 .hero-stage {
   position: relative;
@@ -811,6 +824,10 @@ h2.hero-heading {
     gap: 24px;
     padding-top: 32px;
   }
+  .hero-hint {
+    flex-basis: 100%;
+    text-align: center;
+  }
 }
 @media (max-width: 899px) {
   .hero-grid {
@@ -828,12 +845,25 @@ h2.hero-heading {
     text-align: center;
   }
 }
-/* Below 720px (design 01 mobile): one horizontally scrollable row of stations, the constellation at 68% without labels, no hint. */
+/* Phones use a normal, unscaled section with a horizontally scrollable tab row. */
 @media (max-width: 719px) {
+  .station-hero[data-stations-mode='tabs'] .hero-stage {
+    min-height: calc(100svh - var(--hero-header-height, 0px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 20px;
+  }
+  .station-hero[data-stations-mode='tabs'] .hero-panel[data-active='false'] {
+    display: none;
+  }
+  .hero-topline {
+    padding-top: 16px;
+  }
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
-    padding-block: 44px 0;
+    gap: 20px;
+    padding-block: 24px 0;
   }
   .hero-stations {
     gap: 10px;
@@ -852,10 +882,8 @@ h2.hero-heading {
     white-space: nowrap;
     scroll-snap-align: start;
   }
-  .constellation {
-    max-width: 326px;
-  }
-  .constellation text {
+  .constellation,
+  .hero-hint {
     display: none;
   }
   h1.hero-heading {
@@ -866,11 +894,6 @@ h2.hero-heading {
   }
   .hero-heading {
     overflow-wrap: normal;
-  }
-}
-@media (max-width: 719px) and (max-height: 700px) {
-  .constellation {
-    display: none;
   }
 }
 /* Phones keep the copy at the top; wider screens center the copy and figure together. */
@@ -1830,10 +1853,4 @@ body:has(.not-found-redesign) .site-footer {
 }
 .hero-topline {
   align-items: center;
-}
-/* Phones while pinned: the constellation gives way so the copy stays at design size (see StationHero). */
-@media (max-width: 719px) {
-  .station-hero[data-scroll-driven='true'] .constellation {
-    display: none;
-  }
 }
