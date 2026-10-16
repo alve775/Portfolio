@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { Nav, type NavItem } from '@/components/Nav';
+import { Pulsar } from '@/components/Pulsar';
 import { getNotes } from '@/lib/content';
 import { emailHref, publicEmail, site } from '@/lib/site';
 
@@ -16,6 +17,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-shell site-header-inner">
         <Link href="/" className="site-brand">
+          <Pulsar />
           <span>{site.name}</span>
         </Link>
         <div className="site-header-actions">

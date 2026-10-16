@@ -187,7 +187,7 @@ const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
 
 ### 6.2 Nav
 
-* Left: glowing mint dot (`glow` keyframe) + full name, links to `/`.
+* Left: **pulsar** + full name, links to `/`. The pulsar is a 22px box holding an 8px `--accent` core that flashes (scale 1.35 → 1, brightness 1.5 → 1) once per 2.4s cycle and emits two 1px `--accent` rings (scale 1 → 3.2, opacity 0.9 → 0), the second ring 180ms behind the first. Keyframes `pulsar-emit` and `pulsar-flash`. `aria-hidden="true"`. Under reduced motion: static core, no rings. The status-bar dot (7.1b) stays a plain `glow` so the two marks read differently.
 * Right: Projects, Research, CV, Email ↗. Active route: `--accent` text, 1px `--accent` underline, `aria-current="page"`.
 * Background `rgba(18,23,21,0.7)`, bottom border `--border-subtle`. Wraps on small screens.
 * Keep the existing "Skip to content" link.
@@ -296,7 +296,9 @@ All motion uses `transform` and `opacity` only (plus a short `filter: blur` on e
 | `fill` | scaleX 0 → 1 | 5s linear | Active station progress bar |
 | `ring` | scale 0.4 → 2.6, opacity 0.9 → 0 | 3s ease-out, infinite, 3 staggered | Constellation core |
 | `orbit` | rotate 360° | 7s linear infinite | Orbiting warm dot |
-| `glow` | pulsing mint box-shadow | 2.4s infinite | Nav dot, lit nodes, timeline nodes |
+| `glow` | pulsing mint box-shadow | 2.4s infinite | Status-bar dot, lit nodes, timeline nodes |
+| `pulsar-emit` | scale 1 → 3.2, opacity 0.9 → 0 | 2.4s `cubic-bezier(.2,.7,.2,1)` infinite, 2 rings 180ms apart | Nav pulsar |
+| `pulsar-flash` | scale 1.35 → 1, brightness 1.5 → 1 | 2.4s, same easing, infinite | Nav pulsar core |
 | `blip` | opacity 1 → 0.35 | 1.6s infinite | LIVE badge dot |
 | `twinkle` / `twinkleSoft` | opacity pulse | 2.5–6s infinite | Starfield |
 | `scan` | translateY −100% → 900% | 9s linear infinite | Home hero only |

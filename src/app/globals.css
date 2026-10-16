@@ -275,6 +275,73 @@
   }
 }
 
+/* Nav pulsar: an 8px core in a 22px box that flashes once per cycle and emits
+   two rings, the second 180ms behind the first. Rings are absolutely
+   positioned and scale with transform, so they never change the nav height. */
+.pulsar {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+}
+
+.pulsar__core,
+.pulsar__ring {
+  position: absolute;
+  inset: 7px; /* 22px box - 2 x 7px = 8px dot */
+  border-radius: 50%;
+}
+
+.pulsar__core {
+  background: var(--accent);
+  animation: pulsar-flash 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+.pulsar__ring {
+  border: 1px solid var(--accent);
+  opacity: 0;
+  animation: pulsar-emit 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+.pulsar__ring + .pulsar__ring {
+  animation-delay: 180ms;
+}
+
+@keyframes pulsar-emit {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulsar-flash {
+  0% {
+    transform: scale(1.35);
+    filter: brightness(1.5);
+  }
+  25%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulsar__core,
+  .pulsar__ring {
+    animation: none;
+  }
+}
+
 @layer base {
   * {
     box-sizing: border-box;
