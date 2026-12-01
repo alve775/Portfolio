@@ -35,7 +35,7 @@ const POSITIONING =
 
 /** Updated from the owner-supplied September 2026 CV. */
 const BIO =
-  "I'm a Computer Science and Engineering graduate from Rajshahi University of Engineering and Technology in Bangladesh. My research focuses on Bangla and multilingual NLP: I have two peer-reviewed papers, and I'm a research member of RUET's Young Learners' Research Lab. My undergraduate thesis develops a leakage-safe ADHD EEG framework built on subject-level validation, so the same participant never appears in both training and testing. Outside research, I build web apps, mobile apps, and local AI tools, from resume review to private search over saved websites.";
+  "I'm a Computer Science and Engineering graduate from Rajshahi University of Engineering and Technology in Bangladesh. My research focuses on Bangla and multilingual NLP: I have two peer-reviewed papers, and from 2024 to 2026 I was an Executive Member of RUET's Young Learners' Research Lab. My undergraduate thesis develops a leakage-safe ADHD EEG framework built on subject-level validation, so the same participant never appears in both training and testing. Outside research, I build web apps, mobile apps, and local AI tools, from resume review to private search over saved websites.";
 
 export const site = {
   /** Canonical name string. Byte-identical everywhere on the site. */
@@ -95,7 +95,7 @@ export const aboutContent = {
   label: 'ABOUT',
   qualification: `B.SC. CSE · ${site.affiliation.toUpperCase()} · BANGLADESH`,
   intro: [
-    "I'm a member of RUET's Young Learners' Research Lab, where my focus is natural language processing for Bangla and other languages.",
+    "From 2024 to 2026, I was an Executive Member of RUET's Young Learners' Research Lab, where I focused on natural language processing for Bangla and other languages.",
     'My undergraduate thesis develops a leakage-safe ADHD EEG framework built on subject-level validation, so the same participant never appears in both training and testing. Outside research, I build the software that puts models to use: evidence-checked research agents, NASA-data planning tools, web apps and local AI tools.',
   ],
   glance: 'At a glance',
@@ -305,8 +305,7 @@ export const copy = {
 } as const;
 
 export const cvContent = {
-  title:
-    'Junior Machine Learning Engineer · Bangla & Multilingual NLP · Transformers',
+  title: 'Bangla & Multilingual NLP · Transformers',
   profile:
     'CSE graduate from RUET with a CGPA of 3.71/4.00, two peer-reviewed NLP publications, and hands-on experience fine-tuning and evaluating Transformer models. My work includes Bangla sentence classification, local retrieval pipelines, and leakage-safe machine learning experiments.',
   degree: 'B.Sc. in Computer Science and Engineering',
@@ -376,9 +375,9 @@ export const cvContent = {
       body: 'Benchmarked six monolingual and multilingual Transformer encoders on a 25,500-sentence, five-class Bangla dataset and deployed an XLM-R classifier on Hugging Face. Co-developed a unified vocabulary-difficulty prediction pipeline for three L1 groups in the BEA 2026 Shared Task.',
     },
     {
-      role: 'Research member',
+      role: 'Executive member',
       org: "Young Learners' Research Lab, RUET",
-      dates: '2024–present',
+      dates: '2024–2026',
       body: 'Collaborative AI/NLP research, seminars, and experiment review under faculty supervision, spanning low-resource NLP and biomedical machine learning.',
     },
     {

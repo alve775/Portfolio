@@ -2,13 +2,13 @@
 
 <img align="right" width="170" src="public/images/about.jpg" alt="Kamruzzaman Khan Alve">
 
-I’m Alve, a Computer Science and Engineering graduate from Rajshahi University of Engineering and Technology (RUET) in Bangladesh. I’m a member of RUET’s Young Learners’ Research Lab and TextLab RUET.
+I’m Alve, a Computer Science and Engineering graduate from Rajshahi University of Engineering and Technology (RUET) in Bangladesh. At RUET, I did my research with the Young Learners’ Research Lab and TextLab RUET.
 
 My research is on Bangla and multilingual natural language processing. I also build the software that puts models to use: a research agent that has to quote its sources, retrieval pipelines, and web apps built on real data.
 
 I’m open to AI engineering and research roles.
 
-[Portfolio](https://portfolio-three-wheat-61.vercel.app/) · [CV (PDF)](public/cv.pdf) · [Google Scholar](https://scholar.google.com/citations?user=Zr2KjyMAAAAJ&hl=en) · [ORCID](https://orcid.org/0009-0003-3846-4644) · [Hugging Face](https://huggingface.co/alveKamruzzaman) · [LinkedIn](https://www.linkedin.com/in/kamruzzaman-khan-alve-10a055227/) · [Email](mailto:kamruzzamanalve@gmail.com)
+[Portfolio](https://portfolio-three-wheat-61.vercel.app/) · [CV (PDF)](public/cv.pdf) · [Google Scholar](https://scholar.google.com/citations?user=Zr2KjyMAAAAJ&hl=en) · [Hugging Face](https://huggingface.co/alveKamruzzaman) · [LinkedIn](https://www.linkedin.com/in/kamruzzaman-khan-alve-10a055227/) · [Email](mailto:kamruzzamanalve@gmail.com)
 
 ## Research
 
