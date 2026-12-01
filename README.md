@@ -1,29 +1,50 @@
 # Kamruzzaman Khan Alve
 
-Hi, I’m Alve. I live in Manikganj, Bangladesh, and I studied Computer Science and Engineering at Rajshahi University of Engineering and Technology (RUET). I’m a member of RUET’s Young Learners’ Research Lab, where I work on Bangla and multilingual natural language processing.
+<img align="right" width="170" src="public/images/about.jpg" alt="Kamruzzaman Khan Alve">
 
-[Visit my portfolio](https://portfolio-three-wheat-61.vercel.app/) · [Read my CV (PDF)](public/cv.pdf) · [Find my papers on Google Scholar](https://scholar.google.com/citations?user=Zr2KjyMAAAAJ&hl=en)
+I’m Alve, a Computer Science and Engineering graduate from Rajshahi University of Engineering and Technology (RUET) in Bangladesh. I’m a member of RUET’s Young Learners’ Research Lab and TextLab RUET.
 
-## What I’m building
+My research is on Bangla and multilingual natural language processing. I also build the software that puts models to use: a research agent that has to quote its sources, retrieval pipelines, and web apps built on real data.
 
-**ResearchPilot** lets me ask a question across several papers and open the passages behind its answer. In its first local run, I asked which datasets two papers had in common. It found two and missed a third whose name was right there in a passage it quoted. [See the answer and its sources](public/images/projects/first-live-run.png) · [ResearchPilot on GitHub](https://github.com/alve775/ResearchPilot)
+I’m open to AI engineering and research roles.
 
-**Ritu** is the crop planner my team, Code_Geass, built for the NASA Space Apps Challenge 2026. I worked with NASA rainfall and soil-moisture data and helped define how Ritu compares crop rotations. Farmers in the Rajshahi region can use it to plan when to sow, irrigate, and harvest across three seasons, in Bangla or English. [Try Ritu](https://ritu-three.vercel.app) · [Ritu on GitHub](https://github.com/alve775/Ritu)
+[Portfolio](https://portfolio-three-wheat-61.vercel.app/) · [CV (PDF)](public/cv.pdf) · [Google Scholar](https://scholar.google.com/citations?user=Zr2KjyMAAAAJ&hl=en) · [ORCID](https://orcid.org/0009-0003-3846-4644) · [Hugging Face](https://huggingface.co/alveKamruzzaman) · [LinkedIn](https://www.linkedin.com/in/kamruzzaman-khan-alve-10a055227/) · [Email](mailto:kamruzzamanalve@gmail.com)
 
-**Resume Evaluator** is a tool I built for revising a résumé. You can upload a PDF or Word document, see how the tool scored it, review suggested edits, and export the version you want to send. [Try Resume Evaluator](https://resume-evaluator-v2.vercel.app)
+## Research
 
-## My research
+- **Bangla sentence types.** First author, IEEE QPAIN 2026. I compared six transformer models on 25,500 annotated Bangla sentences across five sentence types, then published the fine-tuned XLM-R model as a classifier anyone can try. Try it with **তুমি কেমন আছো?** (“How are you?”), an interrogative sentence. [Paper](https://doi.org/10.1109/QPAIN69676.2026.11546339) · [Try the classifier](https://huggingface.co/spaces/TextLabRUET/Multilingual-Sentence-Classifier)
+- **Vocabulary difficulty.** Co-author, BEA 2026 Shared Task at ACL. One training pipeline predicts how difficult a word is for learners whose first language is Spanish, German or Mandarin Chinese. [Paper](https://aclanthology.org/2026.bea-1.73/)
+- **EEG and ADHD.** Undergraduate thesis. I studied EEG recordings from 121 children and kept each child’s recordings together when splitting the data, so I could test the analysis on children it had never seen during training. [Overview](https://portfolio-three-wheat-61.vercel.app/research/leakage-safe-adhd-eeg-framework/)
 
-- **Bangla sentence types.** I was first author on our IEEE QPAIN 2026 paper comparing six language models on a dataset of 25,500 annotated Bangla sentences. To try the task yourself, enter **তুমি কেমন আছো?** (“How are you?”) in our classifier. It’s an example of an interrogative, one of the five sentence types we studied. [Read the paper](https://doi.org/10.1109/QPAIN69676.2026.11546339) · [Try the classifier](https://huggingface.co/spaces/TextLabRUET/Multilingual-Sentence-Classifier)
-- **Vocabulary difficulty.** I co-authored a BEA 2026 shared-task paper on predicting how difficult a word is for a learner. We used one training pipeline for learners whose first language was Spanish, German, or Mandarin Chinese. [Read the paper on ACL Anthology](https://aclanthology.org/2026.bea-1.73/)
-- **EEG and ADHD.** For my undergraduate thesis, I studied patterns in EEG recordings from 121 children. I kept each child’s recordings together when splitting the data, so I could test the analysis on participants it had never seen during training. [Read my thesis overview](https://portfolio-three-wheat-61.vercel.app/research/leakage-safe-adhd-eeg-framework/)
+## What I build
 
-I’m open to AI engineering and research roles. If you’re working on Bangla NLP or tools for reading research papers, I’d be glad to hear from you. [Email me](mailto:kamruzzamanalve@gmail.com) · [LinkedIn](https://www.linkedin.com/in/kamruzzaman-khan-alve-10a055227/)
+- **ResearchPilot.** A research agent that answers a question across several papers and shows the passages behind each claim. Every quotation is checked word for word against the stored paper. In its first run against a real model, it found two of the three datasets the two papers share and missed the third, even though that dataset’s name was in a passage it quoted. [See the run](public/images/projects/first-live-run.png) · [GitHub](https://github.com/alve775/ResearchPilot)
+- **Ritu.** A crop planner my team, Code_Geass, built for the NASA Space Apps Challenge 2026. I worked with NASA rainfall and soil-moisture data and helped define how Ritu compares crop rotations. Farmers in the Rajshahi region can plan what to grow in each of the three seasons, and when to sow, irrigate and harvest, in Bangla or English. [Try Ritu](https://ritu-three.vercel.app) · [GitHub](https://github.com/alve775/Ritu)
+- **Resume Evaluator.** Upload a PDF or Word résumé, see how it scores, review suggested edits, and export the version you want to send. [Try it](https://resume-evaluator-v2.vercel.app) · [GitHub](https://github.com/alve775/Resume-Evaluator)
+- **Web-RAG.** A local retrieval pipeline that answers questions about web pages with LlamaIndex, Ollama and ChromaDB, and cites the source URLs. [GitHub](https://github.com/alve775/web-rag)
+
+## Achievements and leadership
+
+- Champion, University Innovation Hub Program, RUET (2024)
+- Global Finalist, International Computer Science Competition (ICSC) (2025)
+- National Finalist, VLSITHON 2.0 chip-design hackathon (2024)
+- National Semifinalist, ICT Olympiad Bangladesh, Season 2 (2024)
+- Finalist, Cognizant 2.0 industry case competition (2023)
+- Global Ambassador, ICSC (2026)
+- Executive Member, RUET Analytical Programming Lab, RUET IoT Club and RUET Debating Club (2023–present)
+
+## Tools I work with
+
+Python, PyTorch, Hugging Face Transformers, scikit-learn, pandas · LlamaIndex, Ollama, ChromaDB · TypeScript, Next.js, React, Cloudflare Workers · Gradio, Hugging Face Spaces, Git, Linux
 
 ---
 
+This repository is the source of my portfolio website.
+
 <details>
-<summary>Maintaining this portfolio website</summary>
+<summary>Maintaining this site</summary>
+
+Notes for whoever changes this site, including coding agents.
 
 ### Run and test locally
 
@@ -65,7 +86,25 @@ The homepage features the first three public projects by `order`. The Projects p
 
 The optional portrait is `public/images/about.jpg`. Show the full 3:4 image beside the introduction, strip EXIF and GPS metadata, and keep the dimensions in `src/app/about/page.tsx` in step with the image. Without a portrait, the introduction uses the full width.
 
-The CV download appears when `public/cv.pdf` exists. Update the PDF by hand when the HTML CV changes, including Achievements and Leadership. The current download is `Kamruzzaman_Khan_Alve_AI_Engineer_CV.pdf`, SHA-256 `ea5c9807cfac3caf2021abe3bd7519f35b67c5810d2b336fcd165af8a0cca8c2`.
+The CV download appears when `public/cv.pdf` exists. Update the PDF by hand when the HTML CV changes. The current download is the one-page `Kamruzzaman_Khan_Alve_CV.pdf` (A4, XeLaTeX), rebuilt on 1 December 2026 to add Achievements & Leadership, SHA-256 `732eccec97eba864f79e5d30c39c2bd3b693f118885b66862ba96ce9821d193e`. Its LaTeX source is kept with the owner, outside this repository. The PDF includes a phone number that the website itself does not show.
+
+### Content sources
+
+Check new claims against these sources before publishing them.
+
+| Content | Source |
+| --- | --- |
+| Identity, education, experience, skills, profiles | The owner-supplied CV. The September 2026 check used `Kamruzzaman_Khan_Alve_Junior_ML_Engineer_CV.pdf`. |
+| QPAIN paper | [DOI](https://doi.org/10.1109/QPAIN69676.2026.11546339) and its Crossref record: full title, author order (Alve, Rifat, Rahman, Ahmed), 2026. No superiority claim is made from the small model gap. |
+| BEA paper | [ACL Anthology](https://aclanthology.org/2026.bea-1.73/) and its BibTeX. The published title keeps the team name “Failure”; the authors are Hossain and Alve, in that order. |
+| Undergraduate thesis | The RUET thesis source. The supervisor is credited separately from authorship, and the overview is labelled a summary. The later journal rerun is not presented as a published result. |
+| ResearchPilot | [README](https://github.com/alve775/ResearchPilot#readme) and [portfolio notes](https://github.com/alve775/ResearchPilot/blob/main/docs/portfolio.md). The first run against a real model (Groq) found two of the three datasets both papers use, NQ and MS-MARCO. It missed HotpotQA, even though HotpotQA appeared in a passage it quoted. The screenshot is `public/images/projects/first-live-run.png`. |
+| Ritu | [README](https://github.com/alve775/Ritu#readme). Team Code_Geass, NASA Space Apps Challenge 2026. Alve’s contribution uses the team’s published credit. The screenshot `ritu-live-demo.jpg` was captured on 30 November 2026 from the [live demo](https://ritu-three.vercel.app). |
+| Resume Evaluator | [Repository](https://github.com/alve775/Resume-Evaluator) and the public app. The screenshot was captured on 8 September 2026. |
+| Bangla Sentence Classifier | The owner’s CV and the [TextLab RUET Space](https://huggingface.co/spaces/TextLabRUET/Multilingual-Sentence-Classifier). The free Space sleeps when idle, so a visitor may wait while it wakes. |
+| Web-RAG, Grocery Shopping Tracker, NoorTime | Their repositories. Grocery Shopping Tracker stays labelled as in development. |
+| About achievements and leadership | Supplied by the owner on 30 November 2026, with the years for each entry. |
+| About portrait | Supplied by the owner. It is shown uncropped, and its EXIF and GPS metadata are stripped. |
 
 ### Deployment
 
