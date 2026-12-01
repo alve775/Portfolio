@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Entry } from '@/lib/content';
 import type { Paper, Project } from '@/lib/schemas';
-import { copy, cvContent, site } from '@/lib/site';
+import { aboutContent, copy, cvContent, site } from '@/lib/site';
 import { ProfileLinks } from './ProfileLinks';
 import { Reveal } from './Reveal';
 
@@ -104,7 +104,7 @@ export function CvView({
                 {copy.allResearch} →
               </Link>
             </div>
-            <ol className="cv-publication-rows">
+            <ol className="cv-record-rows">
               {publications.map((p) => (
                 <li key={p.slug}>
                   <Link href={`/research/${p.slug}/`}>
@@ -118,6 +118,37 @@ export function CvView({
                 </li>
               ))}
             </ol>
+          </section>
+        </Reveal>
+        <Reveal>
+          <section className="cv-section">
+            <h2>{copy.achievements}</h2>
+            <ul className="cv-record-rows cv-dated-rows">
+              {aboutContent.achievements.map(({ result, name, year }) => (
+                <li key={name}>
+                  <span className="label venue">{result}</span>
+                  <span>{name}</span>
+                  <time dateTime={String(year)} className="label">{year}</time>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
+        <Reveal>
+          <section className="cv-section">
+            <h2>{copy.leadership}</h2>
+            <ul className="cv-record-rows cv-dated-rows">
+              {aboutContent.leadership.map(({ role, organisation, description, year }) => (
+                <li key={organisation}>
+                  <span className="label venue">{role}</span>
+                  <div>
+                    {organisation}
+                    <p>{description}</p>
+                  </div>
+                  <span className="label cv-dates">{year}</span>
+                </li>
+              ))}
+            </ul>
           </section>
         </Reveal>
         <Reveal>

@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/projects/',
     '/notes/',
     '/cv/',
+    '/about/',
     ...getPapers().map(({ slug }) => `/research/${slug}/`),
     ...getNotes().map(({ slug }) => `/notes/${slug}/`),
   ];

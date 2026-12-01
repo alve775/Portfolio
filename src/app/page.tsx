@@ -20,8 +20,10 @@ import {
 
 export default function HomePage() {
   const projects = getProjects();
+  const selectedProjects = projects.slice(0, 3);
   const papers = getPapers();
   const country = site.location.split(',').at(-1)?.trim() ?? site.location;
+  const researchPilot = projects.find((p) => p.slug === 'researchpilot');
   const classifier = projects.find(
     (p) => p.slug === 'bangla-sentence-classifier',
   );
@@ -48,11 +50,8 @@ export default function HomePage() {
       label: homeCopy.stationLabels[1],
       title: homeCopy.projectTitle,
       body: homeCopy.projectBody,
-      records: projects.slice(0, 3).map((project) => ({
-        label:
-          project.slug === 'bangla-sentence-classifier'
-            ? homeCopy.classifierNode
-            : project.frontmatter.title,
+      records: selectedProjects.map((project) => ({
+        label: project.frontmatter.title,
         status: copy.statuses[project.frontmatter.status],
       })),
       links: [
@@ -67,17 +66,29 @@ export default function HomePage() {
     {
       id: 'ai',
       label: homeCopy.stationLabels[2],
-      title: homeCopy.aiTitle,
-      body: homeCopy.aiBody,
-      links: classifier?.frontmatter.liveUrl
-        ? [
-            {
+      title:
+        researchPilot?.frontmatter.title ??
+        classifier?.frontmatter.title ??
+        homeCopy.stationLabels[2],
+      body: researchPilot
+        ? homeCopy.aiBody
+        : classifier?.frontmatter.result ?? '',
+      links: [
+        ...(researchPilot
+          ? [{
+              label: homeCopy.viewAgent,
+              href: researchPilot.frontmatter.repoUrl,
+              primary: true,
+            }]
+          : []),
+        ...(classifier?.frontmatter.liveUrl
+          ? [{
               label: homeCopy.tryClassifier,
               href: classifier.frontmatter.liveUrl,
-              primary: true,
-            },
-          ]
-        : [],
+              primary: !researchPilot,
+            }]
+          : []),
+      ],
     },
     {
       id: 'research',
@@ -105,6 +116,8 @@ export default function HomePage() {
     },
   ];
   const definitions = [
+    ['researchpilot', 'researchpilot', 240, 32, [0, 1, 2]],
+    ['ritu', 'ritu', 80, 155, [0, 1]],
     ['resume', 'resume-evaluator', 100, 80, [0, 1]],
     ['rag', 'web-rag', 60, 240, [0, 1]],
     ['classifier', 'bangla-sentence-classifier', 170, 360, [0, 1, 2]],
@@ -163,12 +176,12 @@ export default function HomePage() {
               <h2>{copy.selectedProjects}</h2>
             </div>
             <span className="label">
-              {Math.min(projects.length, 3)} {copy.records} · {copy.allSource}
+              {selectedProjects.length} {copy.records} · {copy.allSource}
             </span>
           </div>
-          {projects.length ? (
+          {selectedProjects.length ? (
             <ReadingTimeline className="project-timeline">
-              {projects.slice(0, 3).map((p) => (
+              {selectedProjects.map((p) => (
                 <ReadingStation key={p.slug}>
                   <Reveal>
                     <ProjectCard project={p} />

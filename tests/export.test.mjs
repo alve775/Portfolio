@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
+import { aboutContent } from '../src/lib/site.ts';
 
 const root = process.cwd();
 const out = path.join(root, 'out');
@@ -13,7 +14,9 @@ const requiredPages = [
   'projects/index.html',
   'notes/index.html',
   'cv/index.html',
+  'about/index.html',
 ];
+const selectedProjectTitles = ['ResearchPilot', 'Ritu', 'Resume Evaluator'];
 
 function exportedTarget(href) {
   const pathname = href.split(/[?#]/, 1)[0];
@@ -83,7 +86,20 @@ test('exports the accessible station hero and real selected-work destinations', 
   assert.match(html, /id="selected-work" tabindex="-1"/);
   for (const id of ids) assert.ok(html.includes(`aria-controls="station-${id}"`));
   for (const href of ['/cv/', '/projects/', '/research/', '#selected-work']) assert.ok(html.includes(`href="${href}"`));
-  assert.match(html, /Try the classifier/);
+  const aiStation = html.match(/<article id="station-ai"[^>]*>([\s\S]*?)<\/article>/)[1];
+  assert.match(aiStation, /<h2[^>]*>ResearchPilot<\/h2>/);
+  assert.match(aiStation, /href="https:\/\/github\.com\/alve775\/ResearchPilot"/);
+  assert.match(aiStation, /href="https:\/\/huggingface\.co\/spaces\/TextLabRUET\/Multilingual-Sentence-Classifier"[^>]*>Try the classifier/);
+  const projectStation = html.match(/<article id="station-projects"[^>]*>([\s\S]*?)<\/article>/)[1].replaceAll('<!-- -->', '');
+  assert.deepEqual([...projectStation.matchAll(/<li>([^<]+?) <span>/g)].map(m => m[1]), selectedProjectTitles);
+  const selectedWork = html.match(/<section data-project-index[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.deepEqual([...selectedWork.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m => m[1]), selectedProjectTitles);
+  assert.match(selectedWork, /src="\/images\/projects\/first-live-run\.png"/);
+  assert.match(selectedWork, /src="\/images\/projects\/ritu-live-demo\.jpg"/);
+  const nodeLabels = [...html.matchAll(/<text\b[^>]*>([^<]+)<\/text>/g)].map(m => m[1]);
+  for (const label of ['ResearchPilot', 'Ritu', 'Bangla classifier', 'EEG thesis']) {
+    assert.ok(nodeLabels.includes(label), label);
+  }
   assert.match(html, /97.61%/);
   assert.match(html, /5,100-sentence test split/);
 });
@@ -153,16 +169,114 @@ test('exports a shared decorative starfield and content-backed navigation on eve
     const header = html.match(/<header class="site-header">([\s\S]*?)<\/header>/)?.[1] ?? '';
     assert.doesNotMatch(header, /href="\/notes\/"/, 'empty notes stay out of navigation');
     assert.match(header, /<a(?=[^>]*class="site-brand")(?=[^>]*href="\/")/);
+    assert.match(header, /href="\/cv\/"[^>]*>CV<\/a>[\s\S]*href="\/about\/"[^>]*>About<\/a>/);
     if (relative.startsWith('research/')) {
       assert.match(header, /<a(?=[^>]*href="\/research\/")(?=[^>]*aria-current="page")/);
     }
     const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1] ?? '';
     assert.match(footer, /Kamruzzaman Khan Alve/);
-    assert.match(footer, /RUET.*Rajshahi, Bangladesh/);
+    assert.match(footer, /RUET.*Manikganj, Bangladesh/);
     assert.equal((footer.match(/target="_blank"/g) ?? []).length, 4);
     assert.equal((footer.match(/rel="me noopener noreferrer"/g) ?? []).length, 5);
     assert.doesNotMatch(html, /<link[^>]+href="https:\/\/fonts\.(googleapis|gstatic)\.com/);
   }
+});
+
+test('exports the About profile, all six achievements and working proof links', async () => {
+  const html = await readFile(path.join(out, 'about/index.html'), 'utf8');
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  assert.match(html, /<a(?=[^>]*href="\/about\/")(?=[^>]*aria-current="page")[^>]*>About<\/a>/);
+  assert.match(main, /<h1>About<\/h1>/);
+  assert.match(main, /<p class="label">ABOUT<\/p>/);
+  assert.doesNotMatch(main, /STATION 06/i);
+  assert.doesNotMatch(main, /href="\/research\/"/);
+  assert.match(main, /<section[^>]*aria-label="At a glance"[^>]*>\s*<dl>/);
+  assert.match(main, /<dt[^>]*>BASED IN<\/dt><dd>Manikganj, Bangladesh<\/dd>/);
+  assert.doesNotMatch(main, /<aside\b/);
+  assert.doesNotMatch(main, /\[YOUR PHOTO\]|Research that ships\./);
+  const hasPhoto = (await readdir(path.join(root, 'public/images'))).includes('about.jpg');
+  assert.equal(main.includes('src="/images/about.jpg"'), hasPhoto);
+  if (hasPhoto) {
+    const photo = main.match(/<img\b[^>]*src="\/images\/about\.jpg"[^>]*>/)[0];
+    assert.doesNotMatch(photo, /loading="lazy"/, 'the photo is above the fold');
+  }
+  assert.equal((main.match(/<article\b/g) ?? []).length, 4);
+
+  const achievements = main.match(/<section aria-labelledby="achievements">([\s\S]*?)<\/section>/)[1];
+  const rows = [...achievements.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+  assert.deepEqual(rows.map(row => row.match(/<h3>([^<]+)<\/h3>/)[1]), [
+    'University Innovation Hub Program (UIHP), RUET Cohort-5',
+    'International Computer Science Competition (ICSC)',
+    'VLSITHON 2.0', 'Cognizant 2.0', 'ICT Olympiad Bangladesh, Season 2',
+    'NASA Space Apps Challenge',
+  ]);
+  assert.deepEqual(rows.map(row => row.match(/<time[^>]*>(\d{4})<\/time>/)[1]),
+    ['2024', '2025', '2024', '2023', '2024', '2026']);
+  const leadership = main.match(/<section aria-labelledby="leadership">([\s\S]*?)<\/section>/)[1];
+  assert.match(leadership, /<h2 id="leadership">Leadership<\/h2>/);
+  const roles = [...leadership.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, row]) =>
+    row.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  assert.deepEqual(roles, [
+    'GLOBAL AMBASSADOR ICSC Selected to represent the International Computer Science Competition 2026',
+    'EXECUTIVE MEMBER RUET Analytical Programming Lab Runs competitive-programming sessions and mentors junior members 2023–present',
+    'EXECUTIVE MEMBER RUET IoT Club and Debating Club Embedded-systems workshops and inter-university debating 2023–present',
+  ]);
+  for (const href of [
+    '/research/bangla-sentence-type-classification/', '/research/leakage-safe-adhd-eeg-framework/',
+    'https://huggingface.co/spaces/TextLabRUET/Multilingual-Sentence-Classifier',
+    'https://ritu-three.vercel.app', 'https://resume-evaluator-v2.vercel.app',
+  ]) assert.ok(main.includes('href="' + href + '"'), href);
+  const projects = await readFile(path.join(out, 'projects/index.html'), 'utf8');
+  for (const slug of ['researchpilot', 'web-rag', 'noortime', 'ritu']) {
+    assert.ok(main.includes('href="/projects/#' + slug + '"'));
+    assert.ok(projects.includes('id="' + slug + '"'));
+  }
+});
+
+test('About links its published papers in order between capabilities and achievements', async () => {
+  const html = await readFile(path.join(out, 'about/index.html'), 'utf8');
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  assert.deepEqual([...main.matchAll(/<h2 id="([^"]+)"/g)].map(m => m[1]),
+    ['capabilities', 'publications', 'achievements', 'leadership']);
+  const section = main.match(/<section aria-labelledby="publications">([\s\S]*?)<\/section>/)[1];
+  assert.match(section, /<h2 id="publications">Publications<\/h2>/);
+  const rows = [...section.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+  const expected = [
+    ['bangla-sentence-type-classification', 'lead author', 'IEEE QPAIN 2026'],
+    ['vocabulary-difficulty-prediction', 'co-author', 'BEA 2026 Shared Task, ACL'],
+  ];
+  assert.equal(rows.length, expected.length);
+  for (const [index, [slug, role, venue]] of expected.entries()) {
+    const href = `/research/${slug}/`;
+    const detail = await readFile(exportedTarget(href), 'utf8');
+    const title = detail.match(/<h1>([^<]+)<\/h1>/)[1];
+    const row = rows[index];
+    assert.ok(row.includes(`href="${href}">${title}</a>`));
+    assert.ok(row.includes(`>${role}</span>`));
+    assert.ok(row.includes(`<p>${venue}</p>`));
+    assert.match(row, /<time dateTime="2026">2026<\/time>/i);
+  }
+});
+
+test('exports the shared achievements and leadership in the HTML CV after publications', async () => {
+  const html = await readFile(path.join(out, 'cv/index.html'), 'utf8');
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  const headings = [...main.matchAll(/<h2\b[^>]*>([^<]+)<\/h2>/g)].map(match => match[1]);
+  const publications = headings.indexOf('Publications');
+  assert.ok(publications >= 0);
+  assert.deepEqual(headings.slice(publications + 1, publications + 3), ['Achievements', 'Leadership']);
+
+  function rowText(heading) {
+    const section = main.split(`<h2>${heading}</h2>`)[1].split('</section>')[0];
+    return [...section.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(
+      ([, row]) => row.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+    );
+  }
+  assert.deepEqual(rowText('Achievements'),
+    aboutContent.achievements.map(({ result, name, year }) => `${result} ${name} ${year}`));
+  assert.equal(aboutContent.leadership.length, 3);
+  assert.deepEqual(rowText('Leadership'),
+    aboutContent.leadership.map(({ role, organisation, description, year }) => `${role} ${organisation} ${description} ${year}`));
 });
 
 test('uses validated mailto destinations throughout the static export', async () => {
@@ -184,15 +298,24 @@ test('publishes the verified portfolio content and supplied CV', async () => {
   const paper = await readFile(path.join(out, 'research/bangla-sentence-type-classification/index.html'), 'utf8');
   const bea = await readFile(path.join(out, 'research/vocabulary-difficulty-prediction/index.html'), 'utf8');
   const thesis = await readFile(path.join(out, 'research/leakage-safe-adhd-eeg-framework/index.html'), 'utf8');
-  assert.equal((projects.match(/<article[^>]+data-project-card/g) ?? []).length, 5);
-  for (const title of ['Resume Evaluator', 'Web-RAG', 'Bangla Sentence Classifier', 'Grocery Shopping Tracker', 'NoorTime']) {
-    assert.ok(projects.includes(title), title);
-  }
+  const cards = [...projects.matchAll(/<article[^>]+data-project-card[^>]*>([\s\S]*?)<\/article>/g)].map(m => m[1]);
+  assert.deepEqual(cards.map(card => card.match(/<h2>([^<]+)<\/h2>/)[1]), [
+    ...selectedProjectTitles, 'Web-RAG', 'Bangla Sentence Classifier', 'Grocery Shopping Tracker', 'NoorTime',
+  ]);
+  assert.match(cards[0], /status-wip/);
+  assert.match(cards[1], /status-live/);
+  assert.match(cards[1], /href="https:\/\/ritu-three\.vercel\.app"/);
+  assert.match(cards[1], /Team Code_Geass built Ritu for the NASA Space Apps Challenge 2026/);
   assert.match(projects, /My contribution/);
   assert.match(projects, /Key decision/);
   assert.match(projects, /Limitation/);
   const screenshots = [...projects.matchAll(/<img[^>]+src="(\/images\/projects\/[^\"]+)"/g)];
-  assert.equal(screenshots.length, 2, 'both published project screenshots must render');
+  assert.deepEqual(screenshots.map(m => m[1]), [
+    '/images/projects/first-live-run.png',
+    '/images/projects/ritu-live-demo.jpg',
+    '/images/projects/resume-evaluator.jpg',
+    '/images/projects/bangla-sentence-classifier.jpg',
+  ]);
   for (const [, src] of screenshots) {
     await assert.doesNotReject(access(exportedTarget(src)), `missing screenshot ${src}`);
   }
@@ -225,6 +348,9 @@ test('exports filter controls, exact model results, and thesis-specific details'
   const thesis = await readFile(path.join(out, 'research/leakage-safe-adhd-eeg-framework/index.html'), 'utf8');
   assert.match(projects, /aria-label="Filter projects"/);
   assert.match(projects, /aria-pressed="true"/);
+  const filters = [...projects.matchAll(/<button\b[^>]+aria-pressed="(?:true|false)"[^>]*>(.*?)<\/button>/g)]
+    .map(m => m[1].replaceAll('<!-- -->', '').replaceAll('&amp;', '&'));
+  assert.deepEqual(filters, ['All · 7', 'Live · 3', 'AI & NLP · 4', 'Web · 3', 'Mobile · 2']);
   // The notes toggle sits in the card's button row (design 03), so it is a button, not <details>.
   assert.match(projects, /<button[^>]+class="notes-toggle"[^>]+aria-expanded="true"/);
   assert.match(projects, /<dl[^>]+class="engineering-notes"/);
@@ -325,11 +451,16 @@ test('exports complete fixture paper and note details', { timeout: 60_000 }, asy
     assert.match(rootHtml, /<meta name="robots" content="index, follow"/);
     assert.match(fixtureRobots, /Allow: \/(?:\r?\n|$)/);
     assert.match(fixtureSitemap, /<url>/);
+    assert.match(fixtureSitemap, /<loc>https:\/\/portfolio\.rfc-editor\.org\/about\/<\/loc>/);
+    const aboutHtml = await readFile(path.join(out, 'about/index.html'), 'utf8');
+    assert.doesNotMatch(aboutHtml, /<section aria-labelledby="publications">/, 'the fixture has no published papers');
+    assert.doesNotMatch(aboutHtml, /href="(?:\/projects\/#|\/research\/(?:bangla-sentence|leakage-safe|vocabulary-difficulty)|https:\/\/huggingface\.co\/spaces\/TextLabRUET\/)/);
     assert.match(paperHtml, /Fixture Study/);
     assert.match(paperHtml, /This paper body verifies optional MDX rendering\./);
     assert.match(noteHtml, /This note verifies static MDX rendering\./);
     assert.match(projectHtml, /Fixture Project/);
     assert.match(rootHtml, /Fixture Project/);
+    assert.doesNotMatch(rootHtml, /ResearchPilot|Try the classifier|>Ritu</);
     assert.match(researchHtml, /href="\/research\/fixture-study\/"/);
     assert.match(notesHtml, /href="\/notes\/fixture-note\/"/);
     assert.match(rootHtml, /data-design="constellation"/);

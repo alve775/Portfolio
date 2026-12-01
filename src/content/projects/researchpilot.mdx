@@ -1,0 +1,22 @@
+---
+title: "ResearchPilot"
+problem: "When a research agent compares papers, readers need a way to check each claim against the original text."
+approach: "The agent searches imported PDFs and quotes passages it retrieved during the run. Each quote must match the stored passage before the report can be exported."
+result: "In its first local run with Groq, the agent corrected a misquotation and identified two datasets shared by CorruptRAG and PoisonedRAG. It missed a third, HotpotQA."
+stack: ["TypeScript", "Cloudflare Workers", "D1", "Groq"]
+repoUrl: "https://github.com/alve775/ResearchPilot"
+image:
+  src: "/images/projects/first-live-run.png"
+  alt: "ResearchPilot lists Natural Questions and MS-MARCO, with a link to inspect each quoted passage."
+  caption: "The first local Groq report. HotpotQA appears in the quoted text but is missing from the answer."
+  width: 1683
+  height: 1334
+caseStudy:
+  contribution: "Built the tool-calling paper reader, the quotation checks and the logic that saves each step so an interrupted run can resume."
+  decision: "Store passages and run state together in D1. Its built-in BM25 search lets the agent retrieve passages by keyword and link each quotation back to its page."
+  limitation: "An exact quotation can still be weak evidence for a claim. Only one real model run has been examined, and a reader still needs to assess the answer."
+status: "wip"
+tags: ["ai", "web"]
+draft: false
+order: 1
+---

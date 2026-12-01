@@ -9,6 +9,7 @@
 import {
   asPublicEmail,
   asPublicHttpsUrl,
+  containsUnresolved,
   resolveProductionOrigin,
 } from './site-validation.ts';
 
@@ -44,7 +45,7 @@ export const site = {
   bio: BIO,
   affiliation: 'Rajshahi University of Engineering and Technology',
   affiliationShort: 'RUET',
-  location: 'Rajshahi, Bangladesh',
+  location: 'Manikganj, Bangladesh',
   chrome: {
     skipToContent: 'Skip to content',
     navigationLabel: 'Sections',
@@ -54,6 +55,7 @@ export const site = {
       { href: '/research/', label: 'Research' },
       { href: '/notes/', label: 'Notes' },
       { href: '/cv/', label: 'CV' },
+      { href: '/about/', label: 'About' },
     ],
   },
   /** Swap for an institutional address if you would rather publish that one. */
@@ -85,6 +87,129 @@ export const usableProfiles = publicProfiles.flatMap(([label, raw]) => {
 
 export type Site = typeof site;
 
+const qpainSlug = 'bangla-sentence-type-classification';
+const thesisProof = { kind: 'paper', slug: 'leakage-safe-adhd-eeg-framework', label: 'EEG thesis' } as const;
+
+export const aboutContent = {
+  title: 'About',
+  label: 'ABOUT',
+  qualification: `B.SC. CSE · ${site.affiliation.toUpperCase()} · BANGLADESH`,
+  intro: [
+    "I'm a member of RUET's Young Learners' Research Lab, where my focus is natural language processing for Bangla and other languages.",
+    'My undergraduate thesis develops a leakage-safe ADHD EEG framework built on subject-level validation, so the same participant never appears in both training and testing. Outside research, I build the software that puts models to use: evidence-checked research agents, NASA-data planning tools, web apps and local AI tools.',
+  ],
+  glance: 'At a glance',
+  facts: [
+    { label: 'BASED IN', value: site.location },
+    { label: 'FOCUS', value: 'Bangla and multilingual NLP, RAG and agent systems' },
+    { label: 'LABS', value: "Young Learners' Research Lab, TextLab RUET" },
+    { label: 'NOW', value: 'Open to AI engineering and research roles' },
+  ],
+  profileLinks: usableProfiles,
+  capabilitiesHeading: 'What I can do',
+  toolsLabel: 'Tools',
+  proofLabel: 'PROOF',
+  capabilities: [
+    {
+      title: 'Model training and evaluation',
+      description: "Fine-tune and benchmark Transformer models for low-resource languages, and design evaluations that don't leak: stratified splits, cross-validation, subject-level validation, bootstrap and permutation testing.",
+      tools: ['PyTorch', 'Hugging Face Transformers', 'scikit-learn', 'XLM-R', 'BanglaBERT'],
+      proof: [
+        { kind: 'paper', slug: qpainSlug, label: 'IEEE QPAIN paper' },
+        { kind: 'live', slug: 'bangla-sentence-classifier', label: 'Live Bangla classifier' },
+        thesisProof,
+      ],
+    },
+    {
+      title: 'LLM and agent systems',
+      description: 'Design RAG pipelines and tool-calling agents that cite only what they retrieved, with quote verification, context and token budgets, and recovery from rate limits and bad tool calls.',
+      tools: ['RAG', 'LangChain', 'LlamaIndex', 'Ollama', 'ChromaDB', 'Groq'],
+      proof: [
+        { kind: 'project', slug: 'researchpilot', label: 'ResearchPilot' },
+        { kind: 'project', slug: 'web-rag', label: 'Web-RAG' },
+      ],
+    },
+    {
+      title: 'Full-stack deployment',
+      description: 'Turn research into deployed products: web apps, APIs and mobile apps in TypeScript, with tests and CI, so other people can actually use the model.',
+      tools: ['TypeScript', 'Next.js', 'React Native', 'Cloudflare Workers', 'Gradio', 'REST APIs'],
+      proof: [
+        { kind: 'live', slug: 'ritu', label: 'Ritu (live)' },
+        { kind: 'live', slug: 'resume-evaluator', label: 'Resume Evaluator (live)' },
+        { kind: 'project', slug: 'noortime', label: 'NoorTime' },
+      ],
+    },
+    {
+      title: 'Data pipelines',
+      description: 'Clean, summarise and model data from very different sources: NASA satellite rainfall and soil moisture, EEG signals, and a 25,500-sentence Bangla corpus.',
+      tools: ['pandas', 'NumPy', 'NASA Earthdata', 'Python'],
+      proof: [
+        { kind: 'project', slug: 'ritu', label: 'Ritu' },
+        { kind: 'paper', slug: qpainSlug, label: 'Bangla dataset' },
+        thesisProof,
+      ],
+    },
+  ],
+  achievements: [
+    {
+      result: 'CHAMPION',
+      name: 'University Innovation Hub Program (UIHP), RUET Cohort-5',
+      description: 'Won first place in the pre-seed round, pitching a food-delivery venture to a judging panel.',
+      year: 2024,
+    },
+    {
+      result: 'GLOBAL FINALIST',
+      name: 'International Computer Science Competition (ICSC)',
+      description: 'Reached the global final round.',
+      year: 2025,
+    },
+    {
+      result: 'NATIONAL FINALIST',
+      name: 'VLSITHON 2.0',
+      description: 'National HDL/RTL chip-design hackathon, Battle of RTL Design Engineers.',
+      year: 2024,
+    },
+    {
+      result: 'FINALIST',
+      name: 'Cognizant 2.0',
+      description: 'Intra-RUET industry case competition.',
+      year: 2023,
+    },
+    {
+      result: 'NATIONAL SEMIFINALIST',
+      name: 'ICT Olympiad Bangladesh, Season 2',
+      description: 'Reached the national semifinals.',
+      year: 2024,
+    },
+    {
+      result: 'TEAM BUILD',
+      name: 'NASA Space Apps Challenge',
+      description: 'Built Ritu, a NASA-data crop planner, with team Code_Geass.',
+      year: 2026,
+    },
+  ].filter((record) => !containsUnresolved(record)),
+  leadership: [
+    {
+      role: 'GLOBAL AMBASSADOR',
+      organisation: 'ICSC',
+      description: 'Selected to represent the International Computer Science Competition',
+      year: 2026,
+    },
+    {
+      role: 'EXECUTIVE MEMBER',
+      organisation: 'RUET Analytical Programming Lab',
+      description: 'Runs competitive-programming sessions and mentors junior members',
+      year: '2023–present',
+    },
+    {
+      role: 'EXECUTIVE MEMBER',
+      organisation: 'RUET IoT Club and Debating Club',
+      description: 'Embedded-systems workshops and inter-university debating',
+      year: '2023–present',
+    },
+  ].filter((record) => !containsUnresolved(record)),
+} as const;
+
 /** Interface copy for the approved redesign, shared by server and client views. */
 export const copy = {
   projectDescription: `Selected engineering projects by ${site.name}.`,
@@ -92,13 +217,15 @@ export const copy = {
   cvDescription: `Curriculum vitae for ${site.name}.`,
   notesDescription: `Research and engineering notes by ${site.name}.`,
   projectsLead:
-    'Web apps, mobile apps and local AI tools. Every repository is public, and each record says what I built, the key decision, and where it falls short.',
+    'Browse the projects by platform, explore the source, or open a live app.',
   researchLead:
     'Peer-reviewed NLP publications and undergraduate research in EEG analysis. Each record leads with the result, then says what it does not show.',
   technicalSkills: 'Technical skills',
   education: 'Education',
   experience: 'Experience',
   publications: 'Publications',
+  achievements: 'Achievements',
+  leadership: 'Leadership',
   download: 'Download PDF',
   cgpa: 'CGPA',
   thesisShort: 'thesis',
@@ -304,15 +431,15 @@ export const homeCopy = {
   station: 'Station',
   viewCv: 'View CV',
   viewProjects: 'View projects',
+  viewAgent: 'View ResearchPilot on GitHub',
   tryClassifier: 'Try the classifier',
   readResearch: 'Read the research',
   stationLabels: ['Identity', 'Projects', 'AI/ML', 'Research', 'Contact'],
-  projectTitle: 'Built to be used',
+  projectTitle: 'Engineering projects',
   projectBody:
-    'Web apps, mobile apps and local AI tools, with the source public for every one.',
-  aiTitle: 'From benchmark\nto browser',
+    'A research agent, a crop planner built on NASA data, web and mobile apps, and local AI tools.',
   aiBody:
-    'Six Transformer models compared on 25,500 Bangla sentences. The best-suited XLM-R classifier is online for anyone to try.',
+    'Ask the agent a question about your papers. It searches for passages, checks each quotation against the text, and links you to the page so you can judge the claim.',
   researchTitle: 'Evaluation comes first',
   researchHeroTitle: 'Evaluation\ncomes first',
   researchBody:

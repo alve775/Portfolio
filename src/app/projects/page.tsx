@@ -13,7 +13,7 @@ export const metadata = routeMetadata({
   pathname: '/projects/',
 });
 export default function ProjectsPage() {
-  const projects = getProjects().slice(0, 5);
+  const projects = getProjects();
   return (
     <div className="inner-page">
       <RedesignHeader

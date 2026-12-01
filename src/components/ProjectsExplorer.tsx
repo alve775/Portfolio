@@ -35,7 +35,7 @@ export function ProjectsExplorer({ cards }: { cards: Card[] }) {
       {cards.length ? (
         <div className="project-timeline">
           {cards.map((card) => (
-            <div key={card.slug} hidden={!matchesProject(card, filter)}>
+            <div id={card.slug} key={card.slug} hidden={!matchesProject(card, filter)}>
               {card.view}
             </div>
           ))}

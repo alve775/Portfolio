@@ -1562,30 +1562,42 @@ body:has([data-research-detail]) .main-content {
   color: var(--text-3);
   line-height: normal;
 }
-.cv-publication-rows {
+.cv-record-rows {
   border-top: 1px solid var(--border-subtle);
   padding: 0;
   margin: 0;
   list-style: none;
 }
-.cv-publication-rows li {
+.cv-record-rows li {
   padding-block: 16px;
   border-bottom: 1px solid var(--border-subtle);
 }
-.cv-publication-rows a {
+.cv-record-rows a {
   display: block;
   text-decoration: none;
   font-size: 16px;
   line-height: 1.4;
 }
-.cv-publication-rows a:hover {
+.cv-record-rows a:hover {
   color: var(--accent);
 }
-.cv-publication-rows p {
+.cv-record-rows p {
   font-size: 13px;
   color: var(--text-3);
   margin-top: 6px;
   line-height: normal;
+}
+.cv-dated-rows li {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding-block: 0.625rem;
+}
+@media (max-width: 40rem) {
+  .cv-dated-rows li { grid-template-columns: minmax(0, 1fr) auto; }
+  .cv-dated-rows li > :nth-child(2) { grid-column: 1 / -1; }
+  .cv-dated-rows li > :last-child { grid-column: 2; grid-row: 1; }
 }
 .cv-project-cards {
   display: grid;
@@ -1843,7 +1855,7 @@ body:has(.not-found-redesign) .site-footer {
   }
   .site-header-actions,
   .site-nav ul {
-    gap: 26px;
+    gap: clamp(8px, calc(15vw - 40px), 26px);
   }
 }
 .station-hero {

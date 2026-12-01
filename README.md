@@ -60,7 +60,7 @@ Directory: `src/content/projects/`
 
 Required frontmatter: `title`, `problem`, `approach`, `result`, `stack`, `repoUrl`, `status`, `draft`, and `order`. `liveUrl` is optional. `status` is `live`, `complete`, `archived`, or `wip`. Use `complete` for a finished source-code project without a hosted demo. Results describe verified functionality; performance numbers need a named dataset and evaluation protocol.
 
-The project index renders at most the first five public records by `order`. Project MDX bodies are not rendered.
+The Projects page renders every public record by `order`. The homepage Projects station and Selected projects both use the first three. The Live filter uses `status`. AI & NLP, Web and Mobile use the optional `tags` array (`ai`, `web`, `mobile`). Project MDX bodies are not rendered.
 
 ### Notes
 
@@ -80,11 +80,26 @@ Malformed frontmatter still fails the build with the offending filename. Draft o
 
 To add content, use a record under `tests/fixtures/content/` as a schema example, choose a stable lowercase filename, complete the schema, leave `draft: true` while editing, and switch it to `false` only after checking every claim and link. Never publish the fixture text itself. Paper author arrays are never reordered. Notes are currently empty and omitted from navigation.
 
-Projects may include an `image` object (local `src`, `alt`, `caption`, `width`, `height`) and a `caseStudy` object (`contribution`, `decision`, `limitation`). Images appear on the homepage and Projects page; the longer case-study text appears on Projects. The two JPEGs under `public/images/projects/` were captured from the deployed Resume Evaluator and TextLabRUET classifier on 8 September 2026. The resume score is the app's landing-page illustration; the classifier image shows one real Bangla prediction. Neither image establishes benchmark performance.
+Projects may include an `image` object (local `src`, `alt`, `caption`, `width`, `height`) and a `caseStudy` object (`contribution`, `decision`, `limitation`). Project cards show the image when available. The Projects page also shows the case study under Engineering notes.
+
+Four records have screenshots under `public/images/projects/`.
+
+| File | What it shows |
+| --- | --- |
+| `first-live-run.png` | ResearchPilot’s first local Groq report. The displayed quotes include HotpotQA, which the answer omitted. Copied from the [ResearchPilot repository](https://github.com/alve775/ResearchPilot/blob/main/docs/images/first-live-run.png). |
+| `ritu-live-demo.jpg` | The sowing scene and dashboard entry on Ritu’s landing page, captured 30 November 2026 from the [live demo](https://ritu-three.vercel.app). |
+| `resume-evaluator.jpg` | The deployed Resume Evaluator landing page and its illustrative score, captured 8 September 2026. |
+| `bangla-sentence-classifier.jpg` | One Bangla prediction from the deployed TextLabRUET classifier, captured 8 September 2026. |
 
 ## Site identity, CV, and production origin
 
 The canonical name, positioning, bio, public email, and profile destinations live in `src/lib/site.ts`. Profiles are optional individually, including ORCID; use `null` for an omitted destination. Placeholder-bearing or malformed contact values are omitted from links and JSON-LD.
+
+The static `/about/` page reads its introduction, at-a-glance facts and capabilities from `aboutContent` in the same file. Capability proof links identify papers and projects by their MDX slugs. Paper links lead to the research detail pages, including the QPAIN paper that describes the Bangla dataset. Project links lead to anchored entries on `/projects/`, and live links use the published project's `liveUrl`. Missing or unpublished records do not produce links. Add an owner-supplied portrait at `public/images/about.jpg` to show it beside the introduction on the next build; the at-a-glance facts sit in a strip below both. The photo is shown whole at its own shape, never cropped or padded, so keep it 3:4 (for example 1200×1600) with EXIF and GPS metadata removed; if the shape changes, update the `width` and `height` on the image in `src/app/about/page.tsx` to match. Without the file, the introduction uses the full width.
+
+About and the HTML CV list publications from public MDX papers with `status: published`. Each About row links to the paper’s research page and uses its role, title, venue and year.
+
+Edit achievements and leadership once in `aboutContent.achievements` and `aboutContent.leadership`. About shows each achievement's description. The HTML CV lists its result, name and year after Publications. Both pages show the role, organisation, description and year for each leadership entry. Use a numeric year for a single year or a date range such as `2023–present` for an ongoing role. Both pages omit records with unresolved placeholders.
 
 Set the final origin at build time:
 
@@ -94,8 +109,8 @@ NEXT_PUBLIC_SITE_URL="$YOUR_FINAL_HTTPS_ORIGIN" npm run build
 
 The configured value must be an absolute HTTPS URL with a public hostname. A missing value creates a safe preview. An invalid configured value fails the build.
 
-Place the owner-supplied PDF at `public/cv.pdf`. The HTML CV always exists; its download action appears only when that file exists.
-The HTML CV reads publications and its selected projects from the MDX records, so their titles and project descriptions have one website source. `cvContent.projectSlugs` in `src/lib/site.ts` preserves the CV's ordering. Education, experience, and skills also live in `cvContent` and are maintained separately from the owner-supplied PDF. When those facts change, review both the HTML CV and `public/cv.pdf` in the same update; the PDF is not generated from the website.
+The CV page downloads `public/cv.pdf` when the file exists. The current file is a byte-for-byte copy of the owner-supplied `Kamruzzaman_Khan_Alve_AI_Engineer_CV.pdf` (SHA-256 `ea5c9807cfac3caf2021abe3bd7519f35b67c5810d2b336fcd165af8a0cca8c2`).
+The HTML CV reads publications and its selected projects from the MDX records, so their titles and project descriptions have one website source. `cvContent.projectSlugs` in `src/lib/site.ts` preserves the CV's ordering. Education, experience, and skills also live in `cvContent`. The owner must update `public/cv.pdf` by hand to match the HTML CV, including the Achievements and Leadership sections.
 
 The site becomes indexable only when all five launch conditions pass:
 
@@ -130,11 +145,22 @@ the September 8 content-completion pass.
 For Vercel deployment and diagnostics, installing the CLI with `npm i -g vercel`
 is recommended; it enables `vercel env pull`, `vercel deploy`, and `vercel logs`.
 
+## Featured projects — November 30, 2026
+
+The homepage features ResearchPilot, Ritu and Resume Evaluator, in that order. The Projects page lists seven public records. Three are live, four are tagged AI & NLP, three are tagged Web and two are tagged Mobile. Projects can appear in more than one filter.
+
+| Project | Source and scope |
+| --- | --- |
+| ResearchPilot | In development. The first local Groq run corrected a misquotation and missed a shared dataset. The AI/ML station links to the repository and retains the live Bangla classifier. [Project README](https://github.com/alve775/ResearchPilot#readme) and [portfolio notes](https://github.com/alve775/ResearchPilot/blob/main/docs/portfolio.md). |
+| Ritu | Team Code_Geass’s entry for the NASA Space Apps Challenge 2026. The project record uses the team’s published credit for Alve’s contribution. The demo homepage responded to an HTTP check. [Project README](https://github.com/alve775/Ritu#readme) and [live demo](https://ritu-three.vercel.app). |
+
+Lint, 34 unit tests and 13 export tests passed. Local browser checks at 1440, 768, 375 and 320 px verified the two AI/ML links, the featured order, the visible cards under each filter, image loading and Ritu’s contribution panel. Desktop and mobile captures are saved as `output/playwright/featured-ai-*.png` and `output/playwright/featured-projects-*.png` (git-ignored).
+
 ## Content verification — September 8, 2026
 
 | Content | Source and scope |
 | --- | --- |
-| Identity, education, experience, skills, four profiles | Owner-supplied `Kamruzzaman_Khan_Alve_Junior_ML_Engineer_CV.pdf`; `public/cv.pdf` is an unchanged copy. |
+| Identity, education, experience, skills, four profiles | Verified in September against the owner-supplied `Kamruzzaman_Khan_Alve_Junior_ML_Engineer_CV.pdf`. |
 | QPAIN paper | [Registered DOI](https://doi.org/10.1109/QPAIN69676.2026.11546339), publisher-deposited Crossref metadata, existing submitted abstract, and owner CV. Verified full title, author order, 2026 publication, pages, and DOI. No superiority claim from the tiny reported model gap. |
 | BEA paper | [ACL Anthology](https://aclanthology.org/2026.bea-1.73/) and its BibTeX export. Preserves the full published title, including the team name “Failure,” and the exact two-author order. |
 | Undergraduate thesis | Local RUET thesis `document.tex`, `chapters/i_cover.tex`, and `chapters/iv_abstract.tex`. Supervisor is credited separately from authorship. The overview is labelled a summary, and the subsequent five-arm journal rerun is not presented as a published result. |
@@ -143,8 +169,6 @@ is recommended; it enables `vercel env pull`, `vercel deploy`, and `vercel logs`
 | Bangla Sentence Classifier | Owner CV plus [TextLab RUET Space source](https://huggingface.co/spaces/TextLabRUET/Multilingual-Sentence-Classifier/tree/main). Public Space was sleeping when checked; inference was not run. |
 | Grocery Shopping Tracker | [Repository](https://github.com/alve775/grocery-tracker). Kept labelled in development; no new live database or native-app verification is claimed. |
 | NoorTime | [Repository](https://github.com/alve775/NoorTime). README and prayer-calculation, location, and notification services checked; native builds and notification delivery were not run in this pass. |
-
-The PDF SHA-256 is `40947b64a1bb103935b804530e17db05fe239d53f74454158ec03ed7649a456f`.
 
 Remaining owner input: the final HTTPS production origin (`NEXT_PUBLIC_SITE_URL`).
 ORCID is optional. Until the origin is set and the launch checks pass, the export

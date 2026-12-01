@@ -1,0 +1,191 @@
+.page:global(.inner-page) {
+  gap: clamp(3rem, 6vw, 5rem);
+}
+
+:global(.main-content):has(> .page) {
+  max-width: 76rem;
+  width: calc(100% - 2 * var(--spacing-gutter));
+  padding-block-start: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.page :global(.redesign-page-header) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(17.5rem, 30vw, 25rem);
+  align-items: start;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.page :global(.redesign-page-header-copy) {
+  gap: 1.75rem;
+}
+
+.page :global(.redesign-page-header) h1 {
+  font-size: var(--text-display);
+}
+
+.page :global(.label) {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.intro {
+  max-width: 42.5rem;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.intro + .intro {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.page :global(.header-links) {
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.hero {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.page :global(.redesign-page-header):not(:has(> .photo)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The full photo at its own 3:4 shape: never cropped, never padded. */
+.photo {
+  margin: 0;
+  max-width: 25rem;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.facts dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 2rem;
+  border-block: 1px solid var(--border);
+}
+
+.facts dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block: 1.25rem;
+}
+
+.facts dd {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.facts dl > div:last-child dd { color: var(--accent); }
+
+.page :global(.redesign-section-heading) {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-color: var(--border);
+}
+
+.page h2 { font-size: 2rem; }
+
+.capabilities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27.5rem), 1fr));
+  gap: 1.25rem;
+}
+
+.capability:global(.project-card) {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.capability h3 {
+  font-size: var(--text-research-title);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.capability p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tools li {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tag);
+  font: 0.75rem/1.5 var(--font-mono);
+  color: var(--text-2);
+}
+
+.capability .proof {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.875rem;
+  font-size: var(--text-card-body);
+}
+
+.proof :global(.label) { margin-right: 0.625rem; }
+.proof a { color: var(--accent); }
+.proof a:hover { color: var(--accent-hover); text-decoration: underline; }
+.proof span[aria-hidden] { color: var(--border-strong); }
+
+.records li {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr) max-content;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
+}
+
+.records li + li { border-top: 1px solid var(--border-subtle); }
+.recordLabel, .recordBody p, .year {
+  color: var(--text-2);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+.recordLabel { text-transform: uppercase; }
+.year { text-align: right; white-space: nowrap; }
+
+@media (width > 45rem) {
+  .year { min-inline-size: calc(13ch + 1em); }
+}
+.recordBody h3 { font-size: 1.1875rem; font-weight: 500; }
+.recordBody p { margin-top: 0.25rem; }
+
+.linkedRow { position: relative; }
+.linkedRow a::after { content: ''; position: absolute; inset: 0; }
+.linkedRow a:is(:hover, :focus-visible) { color: var(--accent); text-decoration: underline; }
+
+@media (max-width: 58rem) {
+  .page :global(.redesign-page-header) { grid-template-columns: minmax(0, 1fr); }
+  .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 22.5rem) {
+  .facts dl { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 45rem) {
+  .records li { grid-template-columns: minmax(0, 1fr) auto; }
+  .recordBody { grid-column: 1 / -1; }
+  .year { grid-column: 2; grid-row: 1; }
+}
